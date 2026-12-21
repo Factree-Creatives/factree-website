@@ -37,8 +37,8 @@ const PP: CategoryId = "pixels-prose";
 const LM: CategoryId = "lens-motion";
 const ST: CategoryId = "showtime";
 
-// NOTE: titles and client names below were inferred from file names and what is visible in each
-// piece. Edit freely. When Sanity is wired in, this file is replaced by the CMS.
+// NOTE: titles and client names below were taken from file names and what is visible in each
+// piece, and approved for display. When Sanity is wired in, this file is replaced by the CMS.
 export const items: Item[] = [
   // Showtime
   img("s1-onecon", "OneConnect 2026 stage", "SentinelOne", [ST]),
