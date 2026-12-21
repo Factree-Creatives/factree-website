@@ -2,10 +2,25 @@ import dims from "./dimensions.json";
 
 export type CategoryId = "pixels-prose" | "lens-motion" | "showtime";
 
-export const categories: { id: CategoryId; name: string; sub: string }[] = [
-  { id: "pixels-prose", name: "Pixels & Prose", sub: "Graphic design and copywriting" },
-  { id: "lens-motion", name: "Lens & Motion", sub: "Video and photography" },
-  { id: "showtime", name: "Showtime", sub: "Events, booths and stages" },
+export const categories: { id: CategoryId; name: string; sub: string; blurb: string }[] = [
+  {
+    id: "pixels-prose",
+    name: "Pixels & Prose",
+    sub: "Graphic design and copywriting",
+    blurb: "Infographics, eDMs, key visuals, brochures and the words that go with them.",
+  },
+  {
+    id: "lens-motion",
+    name: "Lens & Motion",
+    sub: "Video and photography",
+    blurb: "Event films, podcast series, brand videos and photo sets.",
+  },
+  {
+    id: "showtime",
+    name: "Showtime",
+    sub: "Events, booths and stages",
+    blurb: "Booth design, stage visuals and on-site management for conferences and townhalls.",
+  },
 ];
 
 export type Item = {
@@ -70,20 +85,6 @@ export const items: Item[] = [
   img("sing-banner", "Public cloud banner", "Singtel", [PP]),
   img("sing-kv", "Staying stronger together key visual", "Singtel", [PP]),
 
-  // Lens & Motion: photography
-  img("nuh-1", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-2", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-3", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-4", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-5", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-6", "NUH photoset", "National University Hospital", [LM]),
-  img("sing-ph-1", "Townhall photos", "Singtel", [LM]),
-  img("sing-ph-2", "Townhall photos", "Singtel", [LM]),
-  img("sing-ph-3", "Townhall photos", "Singtel", [LM, ST]),
-  img("sing-ph-4", "Townhall photos", "Singtel", [LM]),
-  img("angpao", "Festive product photography", undefined, [LM]),
-  img("portrait", "Portrait", undefined, [LM]),
-
   // Lens & Motion: video (pulled from the existing Squarespace Video and Events pages)
   vid("3yt1BMjMfpM", "Behind the scenes promo", "Tan Tock Seng Hospital", [LM]),
   vid("_NQEPqelrLM", "Roll Call, Ep. 42", "Nurses of TTSH", [LM]),
@@ -103,17 +104,67 @@ export const items: Item[] = [
   vid("Q__qyJYFUeQ", "Open for Business", "Plus Performance", [LM]),
   vid("_y0saDg3W7Q", "Seminar", "ProTradersNetwork", [LM, ST]),
   vid("p8G_YbxPW40", "Season 4 Valorant group stages, Day 2", "Campus Legends", [ST, LM]),
+
+  // Lens & Motion: photography
+  img("nuh-1", "NUH photoset", "National University Hospital", [LM]),
+  img("nuh-2", "NUH photoset", "National University Hospital", [LM]),
+  img("nuh-3", "NUH photoset", "National University Hospital", [LM]),
+  img("nuh-4", "NUH photoset", "National University Hospital", [LM]),
+  img("nuh-5", "NUH photoset", "National University Hospital", [LM]),
+  img("nuh-6", "NUH photoset", "National University Hospital", [LM]),
+  img("sing-ph-1", "Townhall photos", "Singtel", [LM]),
+  img("sing-ph-2", "Townhall photos", "Singtel", [LM]),
+  img("sing-ph-3", "Townhall photos", "Singtel", [LM, ST]),
+  img("sing-ph-4", "Townhall photos", "Singtel", [LM]),
+  img("angpao", "Festive product photography", undefined, [LM]),
+  img("portrait", "Portrait", undefined, [LM]),
 ];
 
 export const slogan = "Small team. Loud work.";
+
+/** Hand-picked for the homepage: two per category, one per brand where possible. */
+export const featuredIds = [
+  "yt-_NQEPqelrLM", // Nurses of TTSH
+  "s1-onecon", // SentinelOne OneConnect stage
+  "cl-debt", // Campus Legends
+  "nuh-4", // NUH photoset
+  "sing-edm", // Singtel eDM
+  "yt-V-R2m1H4NFk", // Trend Micro GovWare highlights
+];
+
+/** Images that rotate on each category tile on the homepage. */
+export const coverIds: Record<CategoryId, string[]> = {
+  "pixels-prose": ["cl-debt", "sing-edm", "myr-led", "cl-loot"],
+  "lens-motion": ["nuh-4", "sing-ph-3", "nuh-1", "angpao"],
+  showtime: ["s1-onecon", "s1-stage", "s1-aus", "hyperspeed"],
+};
+
+export const brands = [
+  { id: "singtel", name: "Singtel" },
+  { id: "sentinelone", name: "SentinelOne" },
+  { id: "nuh", name: "National University Hospital" },
+  { id: "fortinet", name: "Fortinet" },
+  { id: "trendmicro", name: "Trend Micro" },
+  { id: "myrepublic", name: "MyRepublic Business" },
+  { id: "cgs", name: "CGS International" },
+  { id: "kenvue", name: "Kenvue" },
+];
+
+export function itemsIn(cat: CategoryId) {
+  return items.filter((i) => i.cats.includes(cat));
+}
+
+export function itemById(id: string) {
+  return items.find((i) => i.id === id);
+}
 
 export const contact = {
   email: "sales@factreesg.com",
   phone: "+65 9105 7223",
   address: ["116 Changi Road", "Singapore 419718"],
   youtube: "https://www.youtube.com/channel/UCsHmlrRXeq7xDrcRPhG9CXQ",
-  instagram: "",
-  facebook: "",
+  instagram: "https://www.instagram.com/factreesg",
+  facebook: "https://www.facebook.com/factreesg",
 };
 
 export const nav = [

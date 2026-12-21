@@ -35,7 +35,7 @@ export default function Reviews() {
   return (
     <>
       <Header />
-      <main className="page">
+      <main className="page"><div className="wrap">
         <h1>Things customers say to get a discount.</h1>
         <div className="quotes">
           {quotes.map((x) => (
@@ -45,7 +45,7 @@ export default function Reviews() {
             </blockquote>
           ))}
         </div>
-      </main>
+      </div></main>
       <Footer />
     </>
   );

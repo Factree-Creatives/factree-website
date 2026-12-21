@@ -12,7 +12,7 @@ export default function About() {
   return (
     <>
       <Header />
-      <main className="page">
+      <main className="page"><div className="wrap">
         <h1>We create impactful stories.</h1>
         <p className="lede">
           We are an independent content development agency specialising in technology, automotive and lifestyle brands.
@@ -44,7 +44,7 @@ export default function About() {
             </p>
           </div>
         </div>
-      </main>
+      </div></main>
       <Footer />
     </>
   );

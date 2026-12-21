@@ -12,7 +12,7 @@ export default function Contact() {
   return (
     <>
       <Header />
-      <main className="page">
+      <main className="page"><div className="wrap">
         <h1>Let’s make an impact together.</h1>
         <div className="contactGrid">
           <div>
@@ -34,7 +34,7 @@ export default function Contact() {
             </p>
           </div>
         </div>
-      </main>
+      </div></main>
       <Footer />
     </>
   );
