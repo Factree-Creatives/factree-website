@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Factree Creatives website
 
-## Getting Started
+Next.js (App Router) site for factreesg.com. Homepage is an interactive, draggable work wall.
 
-First, run the development server:
+## Run
+    npm install
+    npm run dev        # http://localhost:3000
+    npm run build
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Where things live
+- `src/data/content.ts`  all work items, categories, contact details, nav. Edit titles/clients here.
+- `src/components/Wall.tsx`  the interactive homepage (pan, drag cards, filters, shuffle, intro).
+- `src/components/Overlay.tsx`  full-size image / YouTube viewer.
+- `src/app/*`  pages: /works, /aboutus, /reviews, /muse, /contactus.
+- `next.config.ts`  301 redirects for the old Squarespace URLs.
+- `scripts/assets.json` + `scripts/optimise.mjs`  image pipeline:
+  `node scripts/optimise.mjs "<folder with originals>"` writes `public/work/*-card.webp` and `*-full.webp`.
+- `scripts/og.mjs`  regenerates the link-preview image `public/og.jpg`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding a project
+1. Add the original to `scripts/assets.json` as `["slug","filename.jpg"]`, run the optimise script.
+2. Add an `img(...)` line in `src/data/content.ts` (or `vid(...)` with a YouTube id).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Planned
+Content moves to Sanity so projects can be added without touching code.
