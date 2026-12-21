@@ -10,7 +10,7 @@ for (const [i, s] of tiles.entries()) {
 }
 const text = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
 <text x="48" y="280" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-5" fill="#111">Small team.</text>
-<text x="48" y="372" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-5" fill="#ff3b1f">Loud work.</text>
+<text x="48" y="372" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-5" fill="#1fb5a8">Loud work.</text>
 <text x="52" y="560" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="28" fill="#111">Factree Creatives, Singapore</text></svg>`);
 await sharp(bg).composite([...layers, { input: text, left: 0, top: 0 }]).jpeg({ quality: 86 }).toFile("public/og.jpg");
 console.log("og.jpg done");
