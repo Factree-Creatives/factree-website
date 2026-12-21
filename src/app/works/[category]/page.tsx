@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CategoryWork from "@/components/CategoryWork";
+import CategoryContent from "@/components/CategoryContent";
 import { categories, itemsIn, type CategoryId } from "@/data/content";
 
 type Params = { category: string };
@@ -34,15 +34,17 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
             <Link href="/works">What we do</Link> / {c.name}
           </p>
           <h1 className="display">{c.name}</h1>
-          <p className="lede">{c.blurb}</p>
-          <div className="tabs" aria-label="Categories">
+          <p className="lede">
+            {c.sub}. {c.blurb}
+          </p>
+          <nav className="tabs" aria-label="Categories">
             {categories.map((x) => (
               <Link key={x.id} href={`/works/${x.id}`} className="chip" aria-current={x.id === c.id ? "page" : undefined}>
                 {x.name}
               </Link>
             ))}
-          </div>
-          <CategoryWork list={list} />
+          </nav>
+          <CategoryContent cat={c.id as CategoryId} list={list} />
         </div>
       </main>
       <Footer />
