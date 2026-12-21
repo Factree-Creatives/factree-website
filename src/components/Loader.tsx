@@ -11,7 +11,7 @@ const STEPS: [number, string][] = [
   [71, "Renaming final_FINAL_v7.png"],
   [88, "Hiding the gaffer tape from the venue manager"],
   [99, "Waiting for client approval"],
-  [100, "Approved. Small team, loud work."],
+  [100, "Approved. Let’s go."],
 ];
 const KEY = "fc-intro-seen";
 

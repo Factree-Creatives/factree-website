@@ -120,7 +120,7 @@ export const items: Item[] = [
   img("portrait", "Portrait", undefined, [LM]),
 ];
 
-export const slogan = "Small team. Loud work.";
+export const slogan = "Full-service creative agency";
 
 /**
  * Homepage hero reel. Each slide shows `reel` (an mp4 in /public/reels) when supplied.

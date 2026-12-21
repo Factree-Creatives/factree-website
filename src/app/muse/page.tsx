@@ -12,11 +12,8 @@ export default function Muse() {
     <>
       <Header />
       <main className="page"><div className="wrap">
-        <h1 className="display">Good things must wait..</h1>
-        <p className="lede">
-          A space where we can express creativity without clients breathing down our necks. In the meanwhile, why not
-          hypnotise yourself just because.
-        </p>
+        <h1 className="display">Good things must wait.</h1>
+        <p className="lede">Meanwhile, stare at this.</p>
         <div className="spiral" role="img" aria-label="A slowly spinning spiral" />
       </div></main>
       <Footer />

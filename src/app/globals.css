@@ -219,3 +219,4 @@ ul { list-style: none; }
   .mcLinks, .loader { transition: none; }
   .js .rv { opacity: 1; transform: none; transition: none; }
 }
+.proof { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; max-width: 40em; }
