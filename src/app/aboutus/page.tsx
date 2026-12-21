@@ -13,7 +13,7 @@ export default function About() {
     <>
       <Header />
       <main className="page"><div className="wrap">
-        <h1>We create impactful stories.</h1>
+        <h1 className="display">We create impactful stories.</h1>
         <p className="lede">
           We are an independent content development agency specialising in technology, automotive and lifestyle brands.
           What we do covers copywriting, marketing collateral design, video production, photography, animation, and the

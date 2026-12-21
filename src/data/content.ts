@@ -122,6 +122,23 @@ export const items: Item[] = [
 
 export const slogan = "Small team. Loud work.";
 
+/**
+ * Homepage hero reel. Each slide shows `reel` (an mp4 in /public/reels) when supplied.
+ * PLACEHOLDER: no clips yet, so each slide shows its still with a slow zoom instead.
+ */
+export const heroSlides: { itemId: string; reel?: string }[] = [
+  { itemId: "s1-stage" },
+  { itemId: "sing-ph-3" },
+  { itemId: "nuh-1" },
+  { itemId: "myr-led" },
+];
+
+/** The four big tiles in the homepage Work section. */
+export const workPicks = ["yt-_NQEPqelrLM", "s1-onecon", "cl-debt", "nuh-4"];
+
+/** Small inline chip inside the homepage statement. PLACEHOLDER still until a short loop is supplied. */
+export const statementChip = { itemId: "cl-loot", reel: undefined as string | undefined };
+
 /** Hand-picked for the homepage: two per category, one per brand where possible. */
 export const featuredIds = [
   "yt-_NQEPqelrLM", // Nurses of TTSH

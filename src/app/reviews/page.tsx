@@ -36,7 +36,7 @@ export default function Reviews() {
     <>
       <Header />
       <main className="page"><div className="wrap">
-        <h1>Things customers say to get a discount.</h1>
+        <h1 className="display">Things customers say to get a discount.</h1>
         <div className="quotes">
           {quotes.map((x) => (
             <blockquote key={x.by}>

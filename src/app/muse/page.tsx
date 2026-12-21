@@ -12,7 +12,7 @@ export default function Muse() {
     <>
       <Header />
       <main className="page"><div className="wrap">
-        <h1>Good things must wait..</h1>
+        <h1 className="display">Good things must wait..</h1>
         <p className="lede">
           A space where we can express creativity without clients breathing down our necks. In the meanwhile, why not
           hypnotise yourself just because.

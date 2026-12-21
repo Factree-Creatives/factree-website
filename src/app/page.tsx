@@ -1,70 +1,81 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CategoryTiles from "@/components/CategoryTiles";
-import Lightbox from "@/components/Lightbox";
+import Hero from "@/components/Hero";
+import WorkTiles from "@/components/WorkTiles";
+import CategoryRows from "@/components/CategoryRows";
 import Brands from "@/components/Brands";
 import Reveal from "@/components/Reveal";
-import { categories, featuredIds, itemById, type Item } from "@/data/content";
+import { itemById, itemImage, statementChip } from "@/data/content";
 
-export default function Home() {
-  const featured = featuredIds.map((id) => itemById(id)).filter((i): i is Item => !!i);
-  const tags = Object.fromEntries(featured.map((i) => [i.id, categories.find((c) => c.id === i.cats[0])?.name ?? ""]));
-
+function Words({ text, from = 0 }: { text: string; from?: number }) {
   return (
     <>
-      <Header />
-      <main className="home">
-        <section className="hero">
-          <div className="wrap heroGrid">
-            <h1>
-              Small team.
-              <br />
-              <span>Loud work.</span>
+      {text.split(" ").map((w, i) => (
+        <span key={i}>
+          <span className="w" style={{ ["--i" as string]: from + i }}>
+            {w}
+          </span>{" "}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export default function Home() {
+  const chip = itemById(statementChip.itemId)!;
+  return (
+    <>
+      <Header floating />
+      <main>
+        <Hero />
+
+        <section className="statement">
+          <div className="wrap">
+            <h1 className="display big rv">
+              <Words text="Small team." />
+              <span className="pill w" style={{ ["--i" as string]: 2 }} aria-hidden>
+                {statementChip.reel ? (
+                  <video src={statementChip.reel} autoPlay muted loop playsInline />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={itemImage(chip, "card")} alt="" />
+                )}
+              </span>{" "}
+              <Words text="Loud work." from={3} />
             </h1>
-            <p className="heroSub">
-              Full-service creative agency in Singapore. Design, copy, video, photo and events for technology,
+            <p className="stmtSub rv">
+              A full-service creative agency in Singapore. Design, copy, video, photo and events for technology,
               healthcare, automotive and lifestyle brands.
             </p>
           </div>
+        </section>
+
+        <section className="work">
           <div className="wrap">
-            <CategoryTiles />
+            <div className="secHead rv">
+              <h2 className="display">Work</h2>
+              <Link href="/works" className="lnk">
+                View all work
+              </Link>
+            </div>
+            <WorkTiles />
           </div>
         </section>
 
-        <section className="featured rv">
+        <section className="cats">
           <div className="wrap">
-            <div className="secHead">
-              <h2>Selected work</h2>
-              <Link href="/works" className="more">
-                View all work <i aria-hidden>→</i>
+            <div className="secHead rv">
+              <h2 className="display">What we do</h2>
+              <Link href="/works" className="lnk">
+                All categories
               </Link>
             </div>
-            <Lightbox list={featured} mode="featured" tags={tags} />
+            <CategoryRows />
           </div>
         </section>
 
         <Brands />
-
-        <section className="statement rv">
-          <div className="wrap">
-            <h2>We create impactful stories.</h2>
-            <div className="stmtRow">
-              <p>
-                An independent content development agency for technology, automotive and lifestyle brands. Whether you
-                have a team of marketers or are a 3-man band, we want to build your business with you.
-              </p>
-              <div className="stmtLinks">
-                <Link href="/aboutus" className="btn light">
-                  What are we
-                </Link>
-                <Link href="/contactus" className="btn solid">
-                  Come say hello!
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
       <Reveal />

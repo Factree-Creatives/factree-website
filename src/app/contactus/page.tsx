@@ -13,7 +13,7 @@ export default function Contact() {
     <>
       <Header />
       <main className="page"><div className="wrap">
-        <h1>Let’s make an impact together.</h1>
+        <h1 className="display">Let’s make an impact together.</h1>
         <div className="contactGrid">
           <div>
             <h2>Email</h2>

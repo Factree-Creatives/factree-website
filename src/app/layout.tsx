@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 const siteUrl = "https://www.factreesg.com";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#efece4",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };

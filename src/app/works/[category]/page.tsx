@@ -33,7 +33,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
           <p className="crumb">
             <Link href="/works">What we do</Link> / {c.name}
           </p>
-          <h1>{c.name}</h1>
+          <h1 className="display">{c.name}</h1>
           <p className="lede">{c.blurb}</p>
           <div className="tabs" aria-label="Categories">
             {categories.map((x) => (
