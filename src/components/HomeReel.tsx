@@ -31,7 +31,7 @@ export default function HomeReel() {
       <video
         ref={v}
         className="homeReel"
-        src="/reel/showreel-v3-720.mp4"
+        src="/reel/showreel-v3b-720.mp4"
         poster="/reel/poster-v3.jpg"
         autoPlay
         muted
