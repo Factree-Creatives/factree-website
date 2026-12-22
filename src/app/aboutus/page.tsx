@@ -15,6 +15,16 @@ export default function About() {
       <Header />
       <main className="page"><div className="wrap">
         <h1 className="display h1Small">One team, from first sketch to final bow.</h1>
+        <section className="bts" aria-label="Behind the scenes">
+          {btsRows.map((row) => (
+            <div className="btsRow" key={row[0].src}>
+              {row.map((p) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={p.src} src={p.src} width={p.w} height={p.h} alt={p.alt} style={{ flexGrow: p.w / p.h }} />
+              ))}
+            </div>
+          ))}
+        </section>
         <p className="lede">
           Factree Creatives is a full-service creative agency in Singapore. We design, write, film, photograph and run
           events for technology, healthcare and automotive brands, all under one roof.
@@ -42,16 +52,6 @@ export default function About() {
             </p>
           </div>
         </div>
-        <section className="bts" aria-label="Behind the scenes">
-          {btsRows.map((row) => (
-            <div className="btsRow" key={row[0].src}>
-              {row.map((p) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={p.src} src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" style={{ flexGrow: p.w / p.h }} />
-              ))}
-            </div>
-          ))}
-        </section>
       </div></main>
       <Footer />
     </>

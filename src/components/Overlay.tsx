@@ -32,7 +32,7 @@ export default function Overlay({ item, onClose, onStep }: Props) {
       <button className="chip ovClose" onClick={onClose} aria-label="Close">
         Close (Esc)
       </button>
-      <div className="ovMedia" onClick={(e) => e.stopPropagation()}>
+      <div className={`ovMedia${item.h > item.w * 1.9 ? " tall" : ""}`} onClick={(e) => e.stopPropagation()}>
         {item.kind === "video" ? (
           <div className="frame">
             <iframe
@@ -44,13 +44,13 @@ export default function Overlay({ item, onClose, onStep }: Props) {
           </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={itemImage(item, "full")} alt={itemAlt(item)} />
+          <img key={item.id} src={itemImage(item, "full")} alt={itemAlt(item)} />
         )}
       </div>
       <div className="ovBar" onClick={(e) => e.stopPropagation()}>
         <div>
-          <div className="ovTitle">{item.title}</div>
-          <div className="ovMeta">{[item.client, catNames.join(" / ")].filter(Boolean).join("  ·  ")}</div>
+          <div className="ovTitle">{item.kind === "image" ? item.client : item.title}</div>
+          <div className="ovMeta">{[item.kind === "image" ? item.title : item.client, catNames.join(" / ")].filter(Boolean).join("  ·  ")}</div>
         </div>
         <div className="ovBtns">
           <button className="chip" onClick={() => onStep(-1)} aria-label="Previous">

@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { itemAlt, itemImage, type CategoryId, type Item } from "@/data/content";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { itemAlt, itemImage, type Item, type Section } from "@/data/content";
 import Overlay from "./Overlay";
 
-const BATCH = 9;
+const BATCH = 24;
 
 /** Shows `count` items and adds another batch whenever the sentinel scrolls into view. */
 function useInfinite(total: number) {
@@ -14,7 +14,7 @@ function useInfinite(total: number) {
     if (!el || count >= total) return;
     const io = new IntersectionObserver(
       (es) => es.some((e) => e.isIntersecting) && setCount((c) => Math.min(c + BATCH, total)),
-      { rootMargin: "600px 0px" },
+      { rootMargin: "900px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -22,13 +22,13 @@ function useInfinite(total: number) {
   return { count, sentinel, more: count < total };
 }
 
-function Tile({ it, onOpen, crop }: { it: Item; onOpen: () => void; crop?: string }) {
+function VideoTile({ it, onOpen }: { it: Item; onOpen: () => void }) {
   return (
-    <button className="tile" onClick={onOpen} aria-label={`${itemAlt(it)}${it.kind === "video" ? " (video)" : ""}`}>
-      <span className="tileImg" style={crop ? { aspectRatio: crop } : undefined}>
+    <button className="tile" onClick={onOpen} aria-label={`${itemAlt(it)} (video)`}>
+      <span className="tileImg" style={{ aspectRatio: "16 / 9" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={itemImage(it, "card")} alt="" loading="lazy" className={crop ? "cover" : undefined} />
-        {it.kind === "video" && <span className="play" aria-hidden />}
+        <img src={itemImage(it, "card")} alt="" loading="lazy" className="cover" />
+        <span className="play" aria-hidden />
       </span>
       <span className="cap">
         <b>{it.client ?? it.title}</b>
@@ -38,20 +38,23 @@ function Tile({ it, onOpen, crop }: { it: Item; onOpen: () => void; crop?: strin
   );
 }
 
-export default function CategoryContent({ cat, list }: { cat: CategoryId; list: Item[] }) {
-  const featured = cat === "lens-motion" ? list.find((i) => i.videoId === "V-R2m1H4NFk") : undefined;
-  const rest = useMemo(() => list.filter((i) => i !== featured), [list, featured]);
-  const groups = useMemo(() => {
-    if (cat !== "showtime") return [];
-    const m = new Map<string, Item[]>();
-    rest.forEach((i) => {
-      const k = i.client ?? "Other";
-      m.set(k, [...(m.get(k) ?? []), i]);
-    });
-    return [...m.entries()];
-  }, [cat, rest]);
+/** Very tall or wide pieces are cropped in the grid and shown whole when opened. */
+function ImageTile({ it, label, onOpen }: { it: Item; label: string; onOpen: () => void }) {
+  const ar = Math.min(2.2, Math.max(0.6, it.w / it.h));
+  return (
+    <button className="tile" onClick={onOpen} aria-label={label} style={{ "--ar": ar.toFixed(3) } as CSSProperties}>
+      <span className="tileImg">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={itemImage(it, "card")} alt="" loading="lazy" className="cover top" />
+      </span>
+    </button>
+  );
+}
 
-  const order = cat === "showtime" ? groups.flatMap(([, g]) => g) : rest;
+export default function CategoryContent({ sections, featuredId }: { sections: Section[]; featuredId?: string }) {
+  const all = useMemo(() => sections.flatMap((s) => s.items), [sections]);
+  const featured = all.find((i) => i.id === featuredId);
+  const order = useMemo(() => all.filter((i) => i !== featured), [all, featured]);
   const [openId, setOpenId] = useState<string | null>(null);
   const open = order.find((i) => i.id === openId) ?? null;
   const close = useCallback(() => setOpenId(null), []);
@@ -63,8 +66,9 @@ export default function CategoryContent({ cat, list }: { cat: CategoryId; list: 
       }),
     [order],
   );
-  const { count, sentinel, more } = useInfinite(cat === "showtime" ? groups.length : rest.length);
+  const { count, sentinel, more } = useInfinite(order.length);
   const [playing, setPlaying] = useState(false);
+  const shown = useMemo(() => new Set(order.slice(0, count).map((i) => i.id)), [order, count]);
 
   return (
     <>
@@ -93,29 +97,28 @@ export default function CategoryContent({ cat, list }: { cat: CategoryId; list: 
         </div>
       )}
 
-      {cat === "showtime" ? (
-        <div className="events">
-          {groups.slice(0, count).map(([client, g]) => (
-            <section key={client} className="event">
-              <div className="eventTxt">
-                <h2 className="display">{client}</h2>
-                <p>{g.map((x) => x.title).join(" · ")}</p>
-              </div>
-              <div className="eventImgs">
-                {g.map((it) => (
-                  <Tile key={it.id} it={it} onOpen={() => setOpenId(it.id)} crop="4 / 3" />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-      ) : (
-        <div className={cat === "lens-motion" ? "gridLM" : "masonry"}>
-          {rest.slice(0, count).map((it) => (
-            <Tile key={it.id} it={it} onOpen={() => setOpenId(it.id)} crop={cat === "lens-motion" ? "16 / 9" : undefined} />
-          ))}
-        </div>
-      )}
+      {sections.map((s) => {
+        const vis = s.items.filter((i) => shown.has(i.id));
+        if (!vis.length) return null;
+        const video = vis[0].kind === "video";
+        return (
+          <section key={s.title} className="sec">
+            <div className="secT">
+              <h2>{s.title}</h2>
+              <p>{s.note}</p>
+            </div>
+            <div className={video ? "gridLM" : "just"}>
+              {vis.map((it, n) =>
+                video ? (
+                  <VideoTile key={it.id} it={it} onOpen={() => setOpenId(it.id)} />
+                ) : (
+                  <ImageTile key={it.id} it={it} label={`${itemAlt(it)}, ${n + 1} of ${s.items.length}`} onOpen={() => setOpenId(it.id)} />
+                ),
+              )}
+            </div>
+          </section>
+        );
+      })}
       {more && (
         <div ref={sentinel} className="loadingMore" aria-live="polite">
           Loading more…

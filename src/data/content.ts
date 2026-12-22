@@ -1,4 +1,4 @@
-import dims from "./dimensions.json";
+import gallery from "./gallery.json";
 
 export type CategoryId = "pixels-prose" | "lens-motion" | "showtime";
 
@@ -29,63 +29,24 @@ export type Item = {
   title: string;
   client?: string;
   cats: CategoryId[];
-  /** images: slug of /public/work/<slug>-card.webp and -full.webp */
-  slug?: string;
   /** videos: YouTube id */
   videoId?: string;
   w: number;
   h: number;
 };
 
-const D = dims as Record<string, { w: number; h: number }>;
-
-function img(slug: string, title: string, client: string | undefined, cats: CategoryId[]): Item {
-  const d = D[slug] ?? { w: 4, h: 3 };
-  return { id: slug, kind: "image", slug, title, client, cats, w: d.w, h: d.h };
-}
-
-function vid(videoId: string, title: string, client: string | undefined, cats: CategoryId[]): Item {
-  return { id: `yt-${videoId}`, kind: "video", videoId, title, client, cats, w: 16, h: 9 };
-}
+/** A titled group of work on a category page, following the grouping of the old Squarespace pages. */
+export type Section = { cat: CategoryId; title: string; note: string; items: Item[] };
 
 const PP: CategoryId = "pixels-prose";
 const LM: CategoryId = "lens-motion";
 const ST: CategoryId = "showtime";
 
-// NOTE: titles and client names below were taken from file names and what is visible in each
-// piece, and approved for display. When Sanity is wired in, this file is replaced by the CMS.
-export const items: Item[] = [
-  // Showtime
-  img("s1-onecon", "OneConnect 2026 stage", "SentinelOne", [ST]),
-  img("s1-stage", "Partner event stage and screens", "SentinelOne", [ST]),
-  img("s1-aus", "Aus CyberCon 2025 booth", "SentinelOne", [ST]),
-  img("s1-indosec", "Indosec booth render", "SentinelOne", [ST]),
-  img("s1-govware", "GovWare 2025 booth preview", "SentinelOne", [ST]),
-  img("s1-mockup", "Booth mock-up", "SentinelOne", [ST]),
-  img("hyperspeed", "Event layout proposal", "Hyperspeed", [ST]),
-  img("cl-broadcast", "Broadcast asset pack", "Campus Legends", [ST, PP]),
+function vid(videoId: string, title: string, client: string | undefined, cats: CategoryId[]): Item {
+  return { id: `yt-${videoId}`, kind: "video", videoId, title, client, cats, w: 16, h: 9 };
+}
 
-  // Pixels & Prose
-  img("s1-ooh", "CyberDSA out-of-home banner", "SentinelOne", [PP]),
-  img("myr-led", "LED display catalogue", "MyRepublic Events", [PP]),
-  img("myr-kiosk", "Events registration kiosk", "MyRepublic Events", [PP]),
-  img("cl-chat", "Campus Legends: group chat", "NCPG x Campus Legends", [PP]),
-  img("cl-loot", "Campus Legends: loot boxes", "NCPG x Campus Legends", [PP]),
-  img("cl-debt", "Campus Legends: debt", "NCPG x Campus Legends", [PP]),
-  img("cgs", "Margin Financing series thumbnail", "CGS International", [PP]),
-  img("sing-sap", "SAP cloud migration infographic", "Singtel", [PP]),
-  img("sing-aws", "AWS cloud infographic", "Singtel", [PP]),
-  img("sing-d365", "Customer insights infographic", "Singtel", [PP]),
-  img("sing-sign", "E-signatures infographic", "Singtel", [PP]),
-  img("sing-net", "Managed network infographic", "Singtel", [PP]),
-  img("sing-azure", "Azure infographic", "Singtel", [PP]),
-  img("sing-m365", "Remote work infographic", "Singtel", [PP]),
-  img("sing-brochure", "Product brochure", "Singtel Business", [PP]),
-  img("sing-edm", "Cloud strategy eDM", "Singtel", [PP]),
-  img("sing-banner", "Public cloud banner", "Singtel", [PP]),
-  img("sing-kv", "Staying stronger together key visual", "Singtel", [PP]),
-
-  // Lens & Motion: video (pulled from the existing Squarespace Video and Events pages)
+export const videos: Item[] = [
   vid("3yt1BMjMfpM", "Behind the scenes promo", "Tan Tock Seng Hospital", [LM]),
   vid("_NQEPqelrLM", "Roll Call, Ep. 42", "Nurses of TTSH", [LM]),
   vid("FPNsw8ezbMM", "Chief Nurse episode", "Nurses of TTSH", [LM]),
@@ -104,56 +65,43 @@ export const items: Item[] = [
   vid("Q__qyJYFUeQ", "Open for Business", "Plus Performance", [LM]),
   vid("_y0saDg3W7Q", "Seminar", "ProTradersNetwork", [LM, ST]),
   vid("p8G_YbxPW40", "Season 4 Valorant group stages, Day 2", "Campus Legends", [ST, LM]),
-
-  // Lens & Motion: photography
-  img("nuh-1", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-2", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-3", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-4", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-5", "NUH photoset", "National University Hospital", [LM]),
-  img("nuh-6", "NUH photoset", "National University Hospital", [LM]),
-  img("sing-ph-1", "Townhall photos", "Singtel", [LM]),
-  img("sing-ph-2", "Townhall photos", "Singtel", [LM]),
-  img("sing-ph-3", "Townhall photos", "Singtel", [LM, ST]),
-  img("sing-ph-4", "Townhall photos", "Singtel", [LM]),
-  img("angpao", "Festive product photography", undefined, [LM]),
-  img("portrait", "Portrait", undefined, [LM]),
 ];
 
-export const slogan = "Full-service creative agency";
+type Raw = { cat: string; title: string; note: string; images: [string, number, number][] };
 
-/**
- * Homepage hero reel. Each slide shows `reel` (an mp4 in /public/reels) when supplied.
- * PLACEHOLDER: no clips yet, so each slide shows its still with a slow zoom instead.
- */
-export const heroSlides: { itemId: string; reel?: string }[] = [
-  { itemId: "s1-stage" },
-  { itemId: "sing-ph-3" },
-  { itemId: "nuh-1" },
-  { itemId: "myr-led" },
-];
+/** Images live in /public/work/<id>-card.webp and -full.webp; the lists are in gallery.json. */
+export const sections: Section[] = (gallery as unknown as Raw[]).map((g) => ({
+  cat: g.cat as CategoryId,
+  title: g.title,
+  note: g.note,
+  items: g.images.map(([id, w, h]) => ({
+    id,
+    kind: "image" as const,
+    title: g.note,
+    client: g.title,
+    cats: [g.cat as CategoryId],
+    w,
+    h,
+  })),
+}));
 
-/** The four big tiles in the homepage Work section. */
-export const workPicks = ["yt-_NQEPqelrLM", "s1-onecon", "cl-debt", "nuh-4"];
+export function sectionsIn(cat: CategoryId): Section[] {
+  const own = sections.filter((s) => s.cat === cat);
+  const v = videos.filter((i) => i.cats.includes(cat));
+  if (!v.length) return own;
+  const vs: Section = { cat, title: cat === ST ? "Event films" : "Video", note: cat === ST ? "Highlights and broadcasts" : "Films, podcasts and animation", items: v };
+  return cat === LM ? [vs, ...own] : [...own, vs];
+}
 
-/** Small inline chip inside the homepage statement. PLACEHOLDER still until a short loop is supplied. */
-export const statementChip = { itemId: "cl-loot", reel: undefined as string | undefined };
+export function countIn(cat: CategoryId) {
+  return sectionsIn(cat).reduce((n, s) => n + s.items.length, 0) + (cat === PP ? 8 : 0);
+}
 
-/** Hand-picked for the homepage: two per category, one per brand where possible. */
-export const featuredIds = [
-  "yt-_NQEPqelrLM", // Nurses of TTSH
-  "s1-onecon", // SentinelOne OneConnect stage
-  "cl-debt", // Campus Legends
-  "nuh-4", // NUH photoset
-  "sing-edm", // Singtel eDM
-  "yt-V-R2m1H4NFk", // Trend Micro GovWare highlights
-];
-
-/** Images that rotate on each category tile on the homepage. */
-export const coverIds: Record<CategoryId, string[]> = {
-  "pixels-prose": ["cl-debt", "sing-edm", "myr-led", "cl-loot"],
-  "lens-motion": ["nuh-4", "sing-ph-3", "nuh-1", "angpao"],
-  showtime: ["s1-onecon", "s1-stage", "s1-aus", "hyperspeed"],
+/** Image shown next to each category on the "What we do" page. */
+export const coverIds: Record<CategoryId, string> = {
+  "pixels-prose": "03-debt",
+  "lens-motion": "nuh-080",
+  showtime: "sentinelone-event-076",
 };
 
 export const brands = [
@@ -167,13 +115,6 @@ export const brands = [
   { id: "kenvue", name: "Kenvue" },
 ];
 
-export function itemsIn(cat: CategoryId) {
-  return items.filter((i) => i.cats.includes(cat));
-}
-
-export function itemById(id: string) {
-  return items.find((i) => i.id === id);
-}
 
 export const contact = {
   email: "sales@factreesg.com",
@@ -193,7 +134,7 @@ export const nav = [
 ];
 
 export function itemImage(it: Item, size: "card" | "full" = "card") {
-  if (it.kind === "image") return `/work/${it.slug}-${size}.webp`;
+  if (it.kind === "image") return `/work/${it.id}-${size}.webp`;
   return `https://i.ytimg.com/vi/${it.videoId}/${size === "full" ? "maxresdefault" : "hqdefault"}.jpg`;
 }
 

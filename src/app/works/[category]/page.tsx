@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CategoryContent from "@/components/CategoryContent";
-import { categories, itemsIn, type CategoryId } from "@/data/content";
+import CopySamples from "@/components/CopySamples";
+import { categories, sectionsIn, type CategoryId } from "@/data/content";
 
 type Params = { category: string };
 
@@ -23,7 +24,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
   const { category } = await params;
   const c = categories.find((x) => x.id === category);
   if (!c) notFound();
-  const list = itemsIn(c.id as CategoryId);
+  const sections = sectionsIn(c.id as CategoryId);
 
   return (
     <>
@@ -44,7 +45,8 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
               </Link>
             ))}
           </nav>
-          <CategoryContent cat={c.id as CategoryId} list={list} />
+          <CategoryContent sections={sections} featuredId={c.id === "lens-motion" ? "yt-V-R2m1H4NFk" : undefined} />
+          {c.id === "pixels-prose" && <CopySamples />}
         </div>
       </main>
       <Footer />

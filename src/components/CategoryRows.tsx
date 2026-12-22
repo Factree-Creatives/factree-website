@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { categories, coverIds, itemById, itemImage, itemsIn } from "@/data/content";
+import { categories, countIn, coverIds } from "@/data/content";
 
 /** Three big category links. On desktop a preview image follows the cursor over each row. */
 export default function CategoryRows() {
@@ -22,16 +22,15 @@ export default function CategoryRows() {
           <span className="catSub">
             {c.blurb}
             <b>
-              {itemsIn(c.id).length} pieces <i aria-hidden>→</i>
+              {countIn(c.id)} pieces <i aria-hidden>→</i>
             </b>
           </span>
         </Link>
       ))}
       <div className={`catFloat${hover ? " on" : ""}`} ref={float} aria-hidden>
         {categories.map((c) => {
-          const it = itemById(coverIds[c.id][0])!;
           // eslint-disable-next-line @next/next/no-img-element
-          return <img key={c.id} src={itemImage(it, "card")} alt="" className={hover === c.id ? "on" : ""} />;
+          return <img key={c.id} src={`/work/${coverIds[c.id]}-card.webp`} alt="" className={hover === c.id ? "on" : ""} />;
         })}
       </div>
     </div>
