@@ -193,7 +193,6 @@ ul { list-style: none; }
 .send:hover { background: #fff; color: #000; }
 .formNote { font-size: 14px; color: var(--mute); }
 .office { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 18px; line-height: 1.45; }
-.officeCode { font-size: clamp(80px, 10vw, 150px); }
 .office a:not(.lnk):hover { color: var(--accent); }
 .map { width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--r); filter: grayscale(1) invert(.9) contrast(.9); margin-top: 8px; }
 
@@ -226,4 +225,12 @@ ul { list-style: none; }
   .mcLinks, .loader { transition: none; }
   .js .rv { opacity: 1; transform: none; transition: none; }
 }
-.proof { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; max-width: 40em; }
+.page h1.h1Small { font-size: clamp(28px, 4vw, 60px); line-height: 1; max-width: 18em; }
+.bts { margin-top: clamp(48px, 6vw, 88px); display: flex; flex-direction: column; gap: 10px; }
+.btsRow { display: flex; gap: 10px; }
+.btsRow img { flex: 1 1 0; min-width: 0; width: 0; height: auto; border-radius: var(--r); }
+@media (max-width: 700px) {
+  .bts { display: block; columns: 2; column-gap: 8px; }
+  .btsRow { display: contents; }
+  .btsRow img { width: 100%; margin-bottom: 8px; break-inside: avoid; }
+}

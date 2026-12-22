@@ -7,35 +7,33 @@ export const metadata: Metadata = {
   description: "What customers say about working with Factree Creatives.",
 };
 
-const CDN = "https://images.squarespace-cdn.com/content/v1/602ceeadc643b55054f0a309";
-
 const letters = [
   {
     q: "Joel and his team are reliable, creative, empathetic, and highly responsive. Their quick turnaround times, strong project ownership, and commitment to quality make them an excellent partner for any organisation seeking support in content creation, podcast production, video shoots, and social media development.",
     by: "Kimberley-Ann Tan",
     role: "Senior Staff Nurse and Creative Lead of Nurses of TTSH, Tan Tock Seng Hospital",
-    img: `${CDN}/331cf4e7-ca6e-4be0-a7aa-59749601d69c/Screenshot+2026-02-10+at+9.20.48%E2%80%AFPM.png?format=1500w`,
+    img: "/reviews/ttsh.webp",
     alt: "Testimonial email from Kimberley-Ann Tan, Tan Tock Seng Hospital, recommending Factree",
   },
   {
     q: "Working with Factree feels like having an extended arm of the marketing team. Their proactive approach, strategic thinking and reliability make them a valuable long-term partner that I would confidently recommend.",
     by: "Manager, Brand & Marketing",
     role: "CGS International",
-    img: `${CDN}/232cd71e-eeec-40c6-a0bd-1d5454f5c3b5/Screenshot+2026-02-05+at+12.57.47%E2%80%AFAM.png?format=1500w`,
+    img: "/reviews/cgs.webp",
     alt: "Testimonial email from the Manager, Brand & Marketing at CGS International, recommending Factree",
   },
   {
     q: "Factree has demonstrated a strong ability to operate at scale, currently servicing the SentinelOne account across Asia Pacific and Europe, while maintaining consistency, quality, and responsiveness across regions.",
     by: "Senior Regional Marketing Manager",
     role: "SentinelOne",
-    img: `${CDN}/9b40d07c-2471-4b56-848d-8900e776b7f0/Screenshot+2026-02-05+at+12.57.25%E2%80%AFAM.png?format=1500w`,
+    img: "/reviews/sentinelone.webp",
     alt: "Testimonial email from the Senior Regional Marketing Manager at SentinelOne, recommending Factree",
   },
   {
     q: "Deliverables were consistently submitted on schedule, often ahead of time, and with a strong attention to detail.",
     by: "Athirah Huda binti Alias",
     role: "Managing Director, Nuobei Tea Malaysia",
-    img: `${CDN}/3bd722f2-6a55-4740-b173-292409ae921b/Screenshot+2026-02-09+at+12.37.46%E2%80%AFAM.png?format=1500w`,
+    img: "/reviews/nuobei.webp",
     alt: "Letter of recommendation email from Athirah Huda binti Alias, Nuobei Tea Malaysia",
   },
 ];
@@ -70,7 +68,7 @@ export default function Reviews() {
       <Header />
       <main className="page"><div className="wrap">
         <h1 className="display">Things customers say to get a discount.</h1>
-        <p className="lede">Unedited. Mostly.</p>
+        <p className="lede">Raw and unfiltered</p>
         <div className="letters">
           {letters.map((l) => (
             <figure key={l.by + l.role} className="letter">

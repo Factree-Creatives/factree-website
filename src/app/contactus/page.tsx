@@ -24,7 +24,6 @@ export default function Contact() {
           <div className="contactGrid">
             <ContactForm />
             <div className="office">
-              <p className="display officeCode">SG</p>
               <p>
                 {contact.address[0]}
                 <br />
